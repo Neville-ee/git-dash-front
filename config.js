@@ -8,6 +8,6 @@
 //  Production: your Render backend URL, e.g. https://github-dashboard-backend.onrender.com
 // ─────────────────────────────────────────────────────────────────────────
 window.DASHBOARD_CONFIG = {
-  BACKEND_URL: 'http://localhost:10000',
+  BACKEND_URL: 'https://git-dash-back.onrender.com',
   POLL_SECONDS: 30,
 };
