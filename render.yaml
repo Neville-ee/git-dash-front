@@ -1,0 +1,17 @@
+# render.yaml — Render Blueprint for the FRONTEND (static site).
+# A static site has no build step here (plain HTML/CSS/JS), so we publish the
+# repo root directly. There are no secrets — the only setting is the public
+# backend URL, which lives in config.js.
+
+services:
+  - type: web
+    runtime: static
+    name: github-dashboard-frontend
+    buildCommand: ""          # nothing to build — plain static files
+    staticPublishPath: .      # serve the repo root
+    autoDeploy: true
+    # Single-page friendly: send unknown paths back to index.html
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

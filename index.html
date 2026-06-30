@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Repo Pulse · GitHub Activity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand__glyph">&gt;_</span>
+      <div>
+        <h1 class="brand__name">Repo&nbsp;Pulse</h1>
+        <p class="brand__sub">push &amp; pull-request activity, live</p>
+      </div>
+    </div>
+    <div class="status">
+      <span class="status__repos" id="repoList">—</span>
+      <span class="status__dot" id="connDot" data-state="idle"></span>
+      <span class="status__text" id="connText">connecting…</span>
+      <span class="status__clock" id="refreshClock">next sync 30s</span>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- Stat tiles. Each is a button so it can filter the activity stream. -->
+    <section class="tiles" aria-label="Key metrics">
+      <button class="tile" data-filter="pull_request" id="tile-openPRs">
+        <span class="tile__eyebrow">pull</span>
+        <span class="tile__value" data-key="openPRs">0</span>
+        <span class="tile__label">Open PRs</span>
+      </button>
+      <button class="tile" data-filter="pull_request" id="tile-merged">
+        <span class="tile__eyebrow">merge</span>
+        <span class="tile__value" data-key="mergedToday">0</span>
+        <span class="tile__label">Merged today</span>
+      </button>
+      <button class="tile" data-filter="push" id="tile-pushes">
+        <span class="tile__eyebrow">push</span>
+        <span class="tile__value" data-key="pushesToday">0</span>
+        <span class="tile__label">Pushes today</span>
+      </button>
+      <button class="tile" data-filter="push" id="tile-commits">
+        <span class="tile__eyebrow">commit</span>
+        <span class="tile__value" data-key="commitsToday">0</span>
+        <span class="tile__label">Commits today</span>
+      </button>
+      <button class="tile" data-filter="" id="tile-contrib">
+        <span class="tile__eyebrow">people</span>
+        <span class="tile__value" data-key="activeContributors">0</span>
+        <span class="tile__label">Contributors</span>
+      </button>
+    </section>
+
+    <!-- 24h activity chart -->
+    <section class="panel panel--chart">
+      <div class="panel__head">
+        <h2>Last 24 hours</h2>
+        <div class="legend">
+          <span class="legend__item"><i class="swatch swatch--push"></i>push</span>
+          <span class="legend__item"><i class="swatch swatch--pr"></i>pull request</span>
+        </div>
+      </div>
+      <div class="chart-wrap"><canvas id="seriesChart"></canvas></div>
+    </section>
+
+    <!-- Split doughnut -->
+    <section class="panel panel--split">
+      <div class="panel__head"><h2>Event split</h2></div>
+      <div class="chart-wrap chart-wrap--doughnut"><canvas id="splitChart"></canvas></div>
+    </section>
+
+    <!-- Important messages -->
+    <section class="panel panel--messages">
+      <div class="panel__head">
+        <h2>Important messages</h2>
+        <span class="count" id="msgCount">0</span>
+      </div>
+      <ul class="messages" id="messages"></ul>
+    </section>
+
+    <!-- Live activity stream -->
+    <section class="panel panel--feed">
+      <div class="panel__head">
+        <h2>Activity stream</h2>
+        <div class="feed-filter" id="feedFilterRow">
+          <button class="chip is-active" data-type="">all</button>
+          <button class="chip" data-type="push">push</button>
+          <button class="chip" data-type="pull_request">pull&nbsp;request</button>
+        </div>
+      </div>
+      <ol class="feed" id="feed"></ol>
+    </section>
+  </main>
+
+  <footer class="footing">
+    <span id="lastUpdated">—</span>
+    <span class="footing__sep">·</span>
+    <span>polling every <span id="pollLabel">30</span>s</span>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
